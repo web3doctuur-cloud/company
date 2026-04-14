@@ -1,144 +1,161 @@
-import React from 'react';
+import React, { useState } from 'react';
 import * as Icons from 'react-bootstrap-icons';
 
 const Footer = () => {
-  return (
-    <footer className="bg-gray-900 text-gray-200 py-16 w-full" id="footer">
-      <div className="container mx-auto px-6 md:px-12">
-        {/* Navigation Links */}
-        <nav className="flex flex-col md:flex-row justify-start md:justify-between items-start md:items-center mb-10">
-          <FooterLink href="#home" icon={<Icons.House />} label="Home" />
-          <FooterLink href="#about" icon={<Icons.InfoCircle />} label="About" />
-          <FooterLink href="#service" icon={<Icons.Wrench />} label="Service" />
-          <FooterLink href="#project" icon={<Icons.Briefcase />} label="Project" />
-        </nav>
+  const [email, setEmail] = useState('');
+  const [isSubscribed, setIsSubscribed] = useState(false);
 
-        <div className="flex flex-col md:flex-row justify-between mb-8">
-          {/* Contact Us */}
-          <div className="mb-10 md:mb-0 md:w-1/4">
-            <h2 className="text-xl font-semibold mb-4">Contact Us</h2>
-            <ul>
-              <ContactItem icon={<Icons.Whatsapp />} label="Whatsapp" href="https://wa.me/+2349155140115" />
-              <ContactItem icon={<Icons.Envelope />} label="Email" href="mailto:hadizahrodiah@gmail.com" />
-              <ContactItem icon={<Icons.Facebook />} label="Facebook" href="https://facebook.com/rodiah.hadizah" />
-              <ContactItem icon={<Icons.Telephone />} label="Phone" href="tel:+2349155140115" />
-              <ContactItem icon={<Icons.Linkedin />} label="LinkedIn" href="https://bit.ly/4dbrkDV" />
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (email) {
+      setIsSubscribed(true);
+      setEmail('');
+      setTimeout(() => setIsSubscribed(false), 3000);
+      // Add your newsletter subscription logic here
+    }
+  };
+
+  const quickLinks = [
+    { name: 'Home', href: '#home' },
+    { name: 'About', href: '#about' },
+    { name: 'Services', href: '#service' },
+    { name: 'Projects', href: '#project' },
+    { name: 'Reviews', href: '#reviews' },
+  ];
+
+  const contactInfo = [
+    { icon: <Icons.Envelope className="w-4 h-4" />, text: 'hadizahrodiah@gmail.com', href: 'mailto:hadizahrodiah@gmail.com' },
+    { icon: <Icons.Telephone className="w-4 h-4" />, text: '+234 915 514 0115', href: 'tel:+2349155140115' },
+    { icon: <Icons.Whatsapp className="w-4 h-4" />, text: 'WhatsApp', href: 'https://wa.me/+2349155140115' },
+  ];
+
+  const socialLinks = [
+    { icon: <Icons.Linkedin className="w-5 h-5" />, href: 'https://bit.ly/4dbrkDV', label: 'LinkedIn' },
+    { icon: <Icons.Facebook className="w-5 h-5" />, href: 'https://facebook.com/rodiah.hadizah', label: 'Facebook' },
+    { icon: <Icons.Github className="w-5 h-5" />, href: '#', label: 'GitHub' },
+    { icon: <Icons.Twitter className="w-5 h-5" />, href: '#', label: 'Twitter' },
+  ];
+
+  return (
+    <footer className="bg-gray-900 text-gray-300" id="footer">
+      <div className="container mx-auto px-6 py-16">
+        {/* Main Footer Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+          {/* Brand Column */}
+          <div className="space-y-4">
+            <div className="flex items-center space-x-2">
+              <span className="text-indigo-500 text-3xl font-serif">27+</span>
+              <span className="text-white text-xl font-bold">Almas Tech</span>
+            </div>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              Crafting purposeful digital experiences with precision and intention. 
+              Let's build something remarkable together.
+            </p>
+            <div className="flex space-x-3">
+              {socialLinks.map((social, index) => (
+                <a
+                  key={index}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-indigo-600 transition-all duration-300 hover:scale-110"
+                >
+                  {social.icon}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="text-white font-bold text-lg mb-6">Quick Links</h4>
+            <ul className="space-y-3">
+              {quickLinks.map((link, index) => (
+                <li key={index}>
+                  <a
+                    href={link.href}
+                    className="text-gray-400 hover:text-indigo-400 transition-colors duration-300 flex items-center gap-2 group"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document.getElementById(link.href.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                  >
+                    <Icons.ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all duration-300" />
+                    {link.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Subscribe Section */}
-          <div className="mb-10 md:mb-0 md:w-1/3 mr-4">
-            <h2 className="text-xl font-semibold mb-4">Stay Updated</h2>
-            <form>
-              <label htmlFor="subscribeEmail" className="block text-sm font-medium mb-2">Email address</label>
-              <div className="flex flex-col md:flex-row">
-                <input
-                  type="email"
-                  id="subscribeEmail"
-                  className="flex-grow p-2 mb-2 md:mb-0 md:mr-2 rounded text-black"
-                  placeholder="Enter your email..."
-                  required
-                />
-                <button
-                  type="submit"
-                  className="p-2 bg-indigo-600 text-white font-bold rounded hover:bg-indigo-700 transition duration-300"
-                >
-                  Subscribe
-                </button>
-              </div>
-            </form>
-            <p className="text-sm mt-2">We'll never share your email with anyone else.</p>
+          {/* Contact Info */}
+          <div>
+            <h4 className="text-white font-bold text-lg mb-6">Contact Us</h4>
+            <ul className="space-y-4">
+              {contactInfo.map((item, index) => (
+                <li key={index}>
+                  <a
+                    href={item.href}
+                    target={item.href.startsWith('http') ? '_blank' : undefined}
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 text-gray-400 hover:text-indigo-400 transition-colors duration-300 group"
+                  >
+                    <span className="text-indigo-500 group-hover:scale-110 transition-transform">
+                      {item.icon}
+                    </span>
+                    <span className="text-sm">{item.text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Review Section */}
-          <div className="md:w-1/3">
-            <h2 className="text-xl font-semibold mb-4">Give Us a Review</h2>
-            <form className="flex flex-col space-y-4">
-              <div className="flex flex-col">
-                <label htmlFor="reviewName" className="mb-2">Name</label>
-                <input
-                  type="text"
-                  id="reviewName"
-                  className="p-2 rounded text-black"
-                  placeholder="Enter your name"
-                  required
-                />
-              </div>
-              <div className="flex flex-col">
-                <label htmlFor="reviewEmail" className="mb-2">Email</label>
-                <input
-                  type="email"
-                  id="reviewEmail"
-                  className="p-2 rounded text-black"
-                  placeholder="Enter your email"
-                  required
-                />
-              </div>
-              <div className="flex flex-col">
-                <label htmlFor="reviewMessage" className="mb-2">Message</label>
-                <textarea
-                  id="reviewMessage"
-                  rows="5"
-                  className="p-2 rounded text-black resize-none"
-                  placeholder="Your message..."
-                  required
-                ></textarea>
-              </div>
+          {/* Newsletter */}
+          <div>
+            <h4 className="text-white font-bold text-lg mb-6">Stay Updated</h4>
+            <p className="text-gray-400 text-sm mb-4">
+              Get the latest updates and news straight to your inbox.
+            </p>
+            <form onSubmit={handleSubscribe} className="space-y-3">
+              <input
+                type="email"
+                placeholder="Your email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-white placeholder-gray-500"
+              />
               <button
                 type="submit"
-                className="py-2 bg-indigo-600 text-white font-bold rounded hover:bg-indigo-700 transition duration-300"
+                className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-2 rounded-lg font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
               >
-                Submit Review
+                <Icons.Envelope className="w-4 h-4" />
+                Subscribe
               </button>
             </form>
+            {isSubscribed && (
+              <p className="text-green-500 text-sm mt-2 animate-fadeIn">
+                ✓ Subscribed successfully!
+              </p>
+            )}
           </div>
         </div>
 
-        {/* Social Media Links */}
-        <div className="flex justify-center space-x-4 mt-8">
-          <a href="https://facebook.com" className="text-gray-200 hover:text-indigo-400 transition duration-300">
-            <Icons.Facebook size={25} />
-          </a>
-          <a href="https://twitter.com" className="text-gray-200 hover:text-indigo-400 transition duration-300">
-            <Icons.Twitter size={25} />
-          </a>
-          <a href="https://instagram.com" className="text-gray-200 hover:text-indigo-400 transition duration-300">
-            <Icons.Instagram size={25} />
-          </a>
-          <a href="https://linkedin.com" className="text-gray-200 hover:text-indigo-400 transition duration-300">
-            <Icons.Linkedin size={25} />
-          </a>
-        </div>
-
-        {/* Footer Bottom */}
-        <div className="mt-10 text-center text-gray-500">
-          &copy; {new Date().getFullYear()} All rights reserved.
+        {/* Bottom Bar */}
+        <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-gray-500 text-sm">
+            &copy; {new Date().getFullYear()} Almas Tech. All rights reserved.
+          </p>
+          <div className="flex gap-6">
+            <a href="#" className="text-gray-500 hover:text-indigo-400 text-sm transition-colors">Privacy Policy</a>
+            <a href="#" className="text-gray-500 hover:text-indigo-400 text-sm transition-colors">Terms of Service</a>
+            <a href="#" className="text-gray-500 hover:text-indigo-400 text-sm transition-colors">Cookie Policy</a>
+          </div>
         </div>
       </div>
     </footer>
   );
 };
-
-// Reusable Footer Link Component
-const FooterLink = ({ href, icon, label }) => (
-  <a
-    href={href}
-    className="flex items-center text-white hover:text-indigo-400 transition duration-300 mb-2 md:mb-0"
-    aria-label={label}
-  >
-    {React.cloneElement(icon, { className: "mr-2", size: 20 })}
-    {label}
-  </a>
-);
-
-// Reusable Contact Item Component
-const ContactItem = ({ icon, label, href }) => (
-  <li className="flex items-center text-white hover:text-indigo-400 transition duration-300 mb-2">
-    <a href={href} className="flex items-center" aria-label={label}>
-      {React.cloneElement(icon, { className: "mr-2", size: 20 })}
-      {label}
-    </a>
-  </li>
-);
 
 export default Footer;
