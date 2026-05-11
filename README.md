@@ -1,3 +1,1 @@
-# React + Vite
-
-This is a very simple landing page
+https://company-six-mu.vercel.app/
