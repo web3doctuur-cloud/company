@@ -1,29 +1,32 @@
-import React from 'react'
-import './App.css'
-import Home from './Home.jsx'
-import Nav from './Nav.jsx'
-import Service from './Service.jsx'
-import Collab from './Collab.jsx'
-import About from './About.jsx'
-import Project from './Project.jsx'
-import Reviews from './Reviews.jsx'
-import Footer from './Footer.jsx'
+import Nav from './components/layout/Nav';
+import Home from './components/sections/Home';
+import Intro from './components/sections/Intro';
+import About from './components/sections/About';
+import Service from './components/sections/Service';
+import Project from './components/sections/Project';
+import Reviews from './components/sections/Reviews';
+import Collab from './components/sections/Collab'; // Assuming you kept Collab or renamed it
+import Contact from './components/sections/Contact';
+import Footer from './components/layout/Footer';
 
 function App() {
-
-
   return (
-    <>
-      <Nav/>
-      <Home/>
-      <About/>
-      <Service/>
-      <Project/>
-      <Reviews/>
-      <Collab/>
-      <Footer/>
-    </>
-  )
+    <div className="min-h-screen bg-white">
+      <Nav />
+      <main>
+       
+        <Home />
+        <Intro />
+        <About />
+        <Service />
+        <Project />
+        <Reviews />
+        <Collab />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
 }
 
-export default App
+export default App;
